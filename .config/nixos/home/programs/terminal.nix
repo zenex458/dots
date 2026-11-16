@@ -1,20 +1,29 @@
-{ config, pkgs, ... }: {
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
+{
   manual.manpages.enable = true;
   programs = {
     kitty = {
-      enable = false;
+      enable = true;
       shellIntegration.mode = "no-cursor";
       settings = {
         enable_audio_bell = "no";
         cursor_shape = "block";
         cursor_blink_interval = 0.5;
         disable_ligatures = "all always";
-        # term = "xterm-256color";
+        term = "xterm-256color";
+        input_delay = 0;
+        sync_to_monitor = "no";
+        wayland_enable_ime = "no";
+        shell = "${pkgs.fish}/bin/fish";
       };
       font = {
-        # name = "Iosevka";
-        name = "Fira Code";
-        size = 11;
+        name = "Iosevka";
+        size = 12;
       };
       extraConfig = ''
         foreground #bdae93
@@ -106,10 +115,12 @@
     };
     foot = {
       enable = true;
+      server.enable = true;
       settings = {
         main = {
           term = "xterm-256color";
           font = "Iosevka:size=12";
+          shell = "${lib.getExe pkgs.tmux}";
         };
         tweak = {
           font-monospace-warn = "no";

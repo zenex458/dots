@@ -9,9 +9,6 @@
     pkgs.xwayland-satellite
     pkgs.xdg-desktop-portal-gnome
   ];
-  # finds the first portal is lexicographical order. we should set this properly via
-  # xdg.portal.config or configPackages
-  # xdg.portal.config.common.default = "*";
   xdg.portal.configPackages = [ pkgs.xdg-desktop-portal-gnome ];
   programs.niri = {
     settings = {
@@ -46,14 +43,12 @@
       spawn-at-startup = [
         { command = [ "${lib.getExe pkgs.dunst}" ]; }
         { command = [ "batt.sh" ]; }
-        # {
-        #   command = [
-        #     "${lib.getExe pkgs.easyeffects}"
-        #     "--service-mode"
-        #     "-p"
-        #     "~/Downloads/noisesupression.json"
-        #   ];
-        # }
+        {
+          command = [
+            "foot"
+            "--server"
+          ];
+        }
         {
           command = [
             "${lib.getExe pkgs.wlsunset}"
@@ -251,7 +246,7 @@
         with config.lib.niri.actions;
         {
           "Mod+Tab".action = spawn "show.sh";
-          "Mod+T".action = spawn "${lib.getExe pkgs.foot}" "${lib.getExe pkgs.tmux}";
+          "Mod+T".action = spawn "${pkgs.foot}/bin/footclient";
           "Mod+P".action.spawn-sh =
             ''com="$(${pkgs.bemenu}/bin/bemenu-run)"; niri msg action spawn -- "$com"''; # this opens new programs in its own namespace
           "Mod+Shift+Q".action = close-window;
