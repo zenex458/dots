@@ -110,7 +110,7 @@
       programs = {
         home-manager.enable = true;
         qutebrowser = {
-          enable = true;
+          enable = false;
           package = pkgs.qutebrowser.override {
             enableWideVine = true;
             withPdfReader = false;
