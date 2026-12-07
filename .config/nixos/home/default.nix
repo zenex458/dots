@@ -42,6 +42,8 @@
       dconf.settings = {
         "org/gnome/desktop/interface" = {
           color-scheme = "prefer-dark";
+          font-antialiasing = "rgba";
+          font-hinting = "full";
         };
         "org/virt-manager/virt-manager/connections" = {
           autoconnect = [ "qemu:///system" ];
@@ -234,7 +236,7 @@
           _JAVA_AWT_WM_NONREPARENTING = 1;
           SAL_USE_VCLPLUGIN = "gtk3";
           XCURSOR_SIZE = 20;
-          BEMENU_OPTS = "-i --fn 'Iosevka Bold' -B '1' -f -p '>' -n --tb '#bdae93' --tf '#060606' --fb '#060606' --ff '#bdae93' --nb '#060606' --nf '#bdae93' --ab '#060606' --af '#bdae93' --sb '#060606' --sf '#bdae93' --cb '#bdae93' --cf '#bdae93' --hb '#bdae93' --hf '#060606' --sb '#bdae93' --sf '#060606' --scb '#060606' --scf '#bdae93' --bdr '#bdae93' ";
+          BEMENU_OPTS = "--single-instance -i --fn 'Iosevka Bold' -B '1' -f -p '>' -n --tb '#bdae93' --tf '#060606' --fb '#060606' --ff '#bdae93' --nb '#060606' --nf '#bdae93' --ab '#060606' --af '#bdae93' --sb '#060606' --sf '#bdae93' --cb '#bdae93' --cf '#bdae93' --hb '#bdae93' --hf '#060606' --sb '#bdae93' --sf '#060606' --scb '#060606' --scf '#bdae93' --bdr '#bdae93'";
           # MATHPATH = "/run/current-system/sw/share/man";
         };
         file = {
