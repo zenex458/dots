@@ -91,6 +91,7 @@
   };
 
   services = {
+    udisks2.enable = lib.mkForce false;
     fwupd.enable = true;
     smartd.enable = true;
     # kmscon = {

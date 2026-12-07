@@ -219,7 +219,7 @@
         progressbar_look = "->";
         allow_for_physical_item_deletion = "no";
         clock_display_seconds = "yes";
-        external_editor = "nvim";
+        external_editor = "vim";
         use_console_editor = "yes";
         header_window_color = "default";
         state_line_color = "black";

@@ -155,6 +155,7 @@
     # gurk-rs
     # nchat
     signal-desktop
+    gnumake
     # rustdesk-flutter
     # kmscon
     yt-dlp

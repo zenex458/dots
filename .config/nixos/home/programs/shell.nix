@@ -265,7 +265,6 @@
         updflake = "nix flake update --commit-lock-file";
         listnixgen = "sudo nix-env --list-generations --profile /nix/var/nix/profiles/system";
         remoldgen = "nix-collect-garbage --delete-older-than 2d && sudo nix-collect-garbage --delete-older-than 2d && upd";
-        nv = "nvim";
         ls = "ls -A -h --classify=auto --group-directories-first --color=auto";
         ga = "git add";
         gc = "git commit -m";
