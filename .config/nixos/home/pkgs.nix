@@ -141,7 +141,7 @@
     xwayland-satellite
     yamlfmt
     zip
-    zotero
+    # zotero # inscure as of 07/12/16
     # go
     # terraform_1
     forgejo-cli
@@ -159,7 +159,7 @@
     # rustdesk-flutter
     # kmscon
     yt-dlp
-    libreoffice-fresh
+    libreoffice
     # espeak
     polkit_gnome
     # easyeffects
@@ -189,12 +189,6 @@
         seclists
       ];
     })
-    (aspellWithDicts (
-      dicts: with dicts; [
-        en
-        en-computers
-        en-science
-      ]
-    ))
+    (aspellWithDicts (dicts: with dicts; [ en ])) # TODO: make cleaner
   ];
 }

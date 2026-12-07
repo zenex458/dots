@@ -4,7 +4,7 @@
   :init
   (setq-default org-time-stamp-custom-formats '("<%A %d/%m/%Y>" . "<%A %d/%m/%Y %H:%M>"))
   (defalias 'yes-or-no-p 'y-or-n-p)
-  (add-to-list 'tramp-remote-path 'tramp-own-remote-path)
+  ;;(add-to-list 'tramp-remote-path 'tramp-own-remote-path)
   (setq treesit-font-lock-level 4)
   (setq remote-file-name-inhibit-locks t
         tramp-use-scp-direct-remote-copying t

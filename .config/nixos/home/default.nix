@@ -1,10 +1,4 @@
-{
-  inputs,
-  pkgs,
-  config,
-  ...
-}:
-{
+{ inputs, pkgs, ... }: {
   home-manager = {
     extraSpecialArgs = { inherit inputs; };
     useGlobalPkgs = true;
@@ -103,12 +97,6 @@
           size = 10;
         };
       };
-      qt = {
-        enable = true;
-        platformTheme.name = "gtk";
-        style.name = "kvantum";
-      };
-
       programs = {
         home-manager.enable = true;
         qutebrowser = {

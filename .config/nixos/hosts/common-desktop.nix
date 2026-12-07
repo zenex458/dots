@@ -46,12 +46,13 @@
 
   services = {
     # speechd.enable = true;
+
     seatd.enable = true;
     gnome.gnome-keyring.enable = true;
-    journald.extraConfig = ''
-      #SystemMaxUse=250M
-      MaxRetentionSec=1month
-    '';
+    journald.settings.Journal = {
+      # SystemMaxUse = "250M";
+      MaxRetentionSec = "1month";
+    };
     printing.enable = false; # enable for printing
     # printing.drivers = [
     #   # pkgs.gutenprint
@@ -161,7 +162,7 @@
     locate = {
       enable = true;
       package = pkgs.plocate;
-      output = /var/cache/locate/locatedb;
+      output = "/var/cache/locate/locatedb";
       interval = "hourly";
       pruneBindMounts = true;
       pruneNames = [
