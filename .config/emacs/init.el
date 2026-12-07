@@ -20,7 +20,10 @@
   (define-prefix-command 'vterm-n-map)
   (define-prefix-command 'avy-n-map);; add this? http://yummymelon.com/devnull/announcing-casual-avy.html
   (define-key isearch-mode-map (kbd "<backspace>") 'isearch-del-char)
+  ;; used for LaTeX, but the LaTeX-mode-map doesn't exist could create my own i guess
+  (define-key text-mode-map (kbd "<f5>") 'recompile)
   (add-to-list 'auth-sources (format "%s%s" user-emacs-directory ".authinfo.gpg"))
+  (add-hook 'text-mode-hook 'auto-fill-mode)
   (defun close-or-kill-emacs ()
     "Close the current frame if there are multiple visible frames otherwise kill Emacs."
     (interactive)
@@ -538,8 +541,10 @@
 
 ;; (use-package org-make-toc)
 
+;; still doesn't work for both, only ".yaml" currently
 (use-package yaml-ts-mode
-  :magic ("%yml" . yaml-ts-mode))
+  :magic (("%yml" . yaml-ts-mode)
+          ("%yaml" . yaml-ts-mode)))
 
 (use-package markdown-mode
   :magic ("%md" . markdown-mode)
@@ -591,6 +596,7 @@
      file-remote-p)))
 
 (use-package expand-region
+  ;; used for LaTeX, but the LaTeX-mode-map doesn't exist could create my own i guess
   :bind (:map text-mode-map
               ("C-@" . 'er/expand-region)
               ("C-'" . 'er/contract-region)))

@@ -4,7 +4,7 @@
     ssh-agent.enable = true;
     emacs = {
       enable = true;
-      startWithUserSession = true;
+      startWithUserSession = "graphical";
       client = {
         enable = true;
         arguments = [
