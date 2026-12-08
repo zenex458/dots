@@ -115,7 +115,7 @@
     # };
     fstrim.enable = true;
     openssh = {
-      enable = false;
+      enable = true;
       settings = {
         PasswordAuthentication = false;
         KbdInteractiveAuthentication = true;
