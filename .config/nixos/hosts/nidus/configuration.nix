@@ -43,7 +43,7 @@
     pcscd.enable = true;
     udev.packages = [ pkgs.nitrokey-udev-rules ];
   };
-  users.extraGroups.vboxusers.members = [ "zenex" ];
+  # users.extraGroups.vboxusers.members = [ "zenex" ];
   virtualisation = {
     # libvirtd.enable = lib.mkForce false;
     # virtualbox.host.enable = true;
