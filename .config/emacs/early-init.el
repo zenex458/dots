@@ -23,7 +23,7 @@
 (global-font-lock-mode t)
 (global-auto-revert-mode t)
 (size-indication-mode 1)
-(fringe-mode 5)
+(fringe-mode 0)
 ;;(global-hl-line-mode 1)
 ;;(setq display-line-numbers-type 'relative)
 ;;(add-hook 'prog-mode-hook #'display-line-numbers-mode)
@@ -56,8 +56,7 @@
       (eval-when-compile
         (require 'use-package)))
   (progn
-    (setq-default vterm-shell "/run/current-system/sw/bin/bash")
-    (add-to-list 'tramp-remote-path "/home/zenex/.nix-profile/bin")))
+    (setq-default vterm-shell "/run/current-system/sw/bin/bash")))
 
 (provide 'early-init)
 ;;; early-init.el ends here
