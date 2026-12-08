@@ -169,13 +169,15 @@
       extraConfig = ''
         set -g set-titles on
         set -s set-clipboard external
-        set -g status-style "fg=#bdae93,bg=#060606"
+        set -g status-style "nounderscore,fg=#bdae93,bg=#060606"
+        set -g pane-active-border-style "fg=#bdae93"
+        set -g pane-border-style "fg=#060606"
         set-option -g allow-passthrough on
         setw -g monitor-activity on
         set -g visual-activity on
         set -g status-right ""
         set -g status-left "#{session_group}"
-        set -g window-status-current-format "#{?window_zoomed_flag,#W#(echo \"(Z)\"),#W}" #if zoomed then show (z), if not, then show the name of the window
+        set -g window-status-current-format "#[nounderscore]#{?window_zoomed_flag,#W#(echo \"(Z)\"),#W}" #if zoomed then show (z), if not, then show the name of the window
         set -g window-status-last-style "fg=#a08a64 bg=#060606"
         bind-key -n M-"v" split-window -v
         bind-key -n M-"V" split-window -h
