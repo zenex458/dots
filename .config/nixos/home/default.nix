@@ -37,7 +37,7 @@
         "org/gnome/desktop/interface" = {
           color-scheme = "prefer-dark";
           font-antialiasing = "rgba";
-          font-hinting = "full";
+          font-hinting = "slight";
         };
         "org/virt-manager/virt-manager/connections" = {
           autoconnect = [ "qemu:///system" ];

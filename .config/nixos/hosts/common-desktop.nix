@@ -106,7 +106,7 @@
         sansSerif = [ "Iosevka" ];
         serif = [ "Iosevka" ];
       };
-      hinting.style = "full";
+      hinting.style = "slight";
       subpixel.rgba = "rgb";
     };
   };
