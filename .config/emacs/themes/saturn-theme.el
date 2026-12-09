@@ -1,4 +1,4 @@
-;;; saturn-theme.el --- Theme
+;;; saturn-theme.el --- Theme  -*- lexical-binding: t; -*-
 
 ;; Copyright (C) 2023 , zenex
 

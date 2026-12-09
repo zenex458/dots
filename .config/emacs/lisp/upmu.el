@@ -1,4 +1,4 @@
-;;; package --- Summary
+;;; package --- Summary  -*- lexical-binding: t; -*-
 ;; This stores records your favourite songs, in a human readable plain text file, in a specific format (ARTIST -- SONG_NAME (feeling) -- dd/mm/yy hh:mm:ss).
 
 ;;; Commentary:
@@ -7,7 +7,6 @@
 
 ;;; Code:
 
-;; -*- lexical-binding: t; -*-
 ;; TODO: make sure to add a command for at point in an emms playlist buffer
 ;; TODO: remove progn and make it more functinal, and make it customisible
 

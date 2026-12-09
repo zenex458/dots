@@ -1,3 +1,6 @@
+;; -*- lexical-binding: t; -*-
+
+
 (defun emms-random-tr (&optional arg)
   "Goto random track and add it to the queue, if a ARG is added then it will add a track ARG times."
   (interactive "p")

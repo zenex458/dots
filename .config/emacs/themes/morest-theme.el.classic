@@ -1,4 +1,4 @@
-;;; morest-theme.el --- Theme
+;;; morest-theme.el --- Theme  -*- lexical-binding: t; -*-
 
 ;; Copyright (C) 2023 , zenex
 

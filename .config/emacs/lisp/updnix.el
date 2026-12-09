@@ -1,4 +1,4 @@
-;;; package --- Summary
+;;; package --- Summary  -*- lexical-binding: t; -*-
 ;; This updates Nixos so I don't have to open a terminal.
 
 ;;; Commentary:
@@ -6,8 +6,6 @@
 ;; This is not part of GNU EMACS.
 
 ;;; Code:
-
-;; -*- lexical-binding: t; -*-
 
 (defun zenex/sudo-shell-command (command)
   "Run COMMAND as root asynchronously."
