@@ -165,7 +165,7 @@
       historyLimit = 100000;
       keyMode = "emacs";
       mouse = true;
-      # terminal = "tmux-256color";
+      terminal = "xterm-256color";
       extraConfig = ''
         set -g set-titles on
         set -s set-clipboard external
