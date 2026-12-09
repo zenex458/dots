@@ -102,7 +102,6 @@
   (minibuffer-prompt-properties '(read-only t point-entered minibuffer-avoid-prompt face minibuffer-prompt))
   (completion-in-region-function #'consult-completion-in-region)
   (enable-recursive-minibuffers t)
-  (minibuffer-depth-indicate-mode 1)
   (scroll-conservatively 100)
   (dired-movement-style t)
   (auto-save-timeout 5)
@@ -135,7 +134,6 @@
   (completion-ignore-case t)
   (display-time-default-load-average nil)
   (display-time-format "%H:%M")
-  (savehist-mode 1)
   (org-startup-indented t)
   (org-pretty-entities t)
   ;;(org-hide-emphasis-markers t)
@@ -157,6 +155,8 @@
    (after-init . display-battery-mode)
    (after-init . global-subword-mode)
    (after-init . pending-delete-mode)
+   (after-init . minibuffer-depth-indicate-mode)
+   (after-init . savehist-mode)
    (after-init . recentf-mode)
    (compilation-filter . ansi-color-compilation-filter)
    (prog-mode-hook . (lambda () (local-set-key (kbd "RET") 'newline-and-indent)))
@@ -396,6 +396,7 @@
   :hook (emacs-lisp-mode . rainbow-delimiters-mode))
 
 (use-package elfeed
+  :defer t
   :custom
   (setq elfeed-search-title-max-width '130)
   (elfeed-search-filter "@3-days-ago +unread")
@@ -427,21 +428,20 @@
   :hook (after-init . pretty-sha-path-mode))
 
 ;; https://github.com/promethial/.emacs.d/blob/c71732112300f1dc294769821533a8627440b282/init.el#L326
-(use-package haskell-mode)
+(use-package haskell-mode
+  :defer t)
 
 (use-package slime
-  :ensure t
+  :defer t
   :config
   (setq inferior-lisp-program "/home/zenex/.nix-profile/bin/sbcl")
   (setq slime-contribs '(slime-fancy)))
 
 (use-package slime-company
-  :ensure t
+  :defer t
   :init
   (require 'company)
   (slime-setup '(slime-fancy slime-company)))
-
-
 
 (use-package corfu
   :hook ((after-init . global-corfu-mode)
@@ -519,8 +519,7 @@
   (diminish 'yas-minor-mode))
 
 (use-package async
-  :custom
-  (dired-async-mode t))
+  :hook (after-init . dired-async-mode))
 
 (use-package org-bullets
   :hook (org-mode . org-bullets-mode)
@@ -594,6 +593,7 @@
          ("C-'" . expreg-contract)))
 
 (use-package vlf
+  :defer 20
   :custom
   (require 'vlf-setup))
 
@@ -612,8 +612,10 @@
   ("M-s e" . sudo-edit)
   ("M-s f" . sudo-edit-find-file))
 
-(use-package magit)
+(use-package magit
+  :defer t)
 (use-package forge
+  :defer t
   :after magit)
 
 (use-package indent-guide
