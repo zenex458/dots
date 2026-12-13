@@ -32,6 +32,7 @@
     cliphist
     # cmake-format
     cryptsetup
+    codespell
     dig
     exfatprogs
     exif
@@ -85,7 +86,6 @@
     pandoc
     pciutils
     pcsc-tools
-    # picard
     # profanity
     pulsemixer
     pwntools
@@ -140,8 +140,7 @@
     # xmlformat
     xwayland-satellite
     yamlfmt
-    zip
-    # zotero # inscure as of 07/12/16
+    # zotero # inscure as of 07/12/26
     # go
     # terraform_1
     forgejo-cli
@@ -152,8 +151,6 @@
     # binaryninja-free
     OVMF
     difftastic
-    # gurk-rs
-    # nchat
     signal-desktop
     gnumake
     # rustdesk-flutter

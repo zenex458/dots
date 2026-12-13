@@ -250,8 +250,6 @@
             ".config/feather"
             ".config/gh"
             ".config/ghidra"
-            ".config/gurk"
-            ".config/nchat"
             ".config/opensnitch"
             ".config/Signal"
             ".config/Vencord"

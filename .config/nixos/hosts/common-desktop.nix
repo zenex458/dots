@@ -194,16 +194,19 @@
   niri-flake.cache.enable = false;
   programs = {
     fuse.userAllowOther = true;
-    gamescope.enable = true;
+    gamescope.enable = false;
     steam = {
-      enable = true;
+      enable = false;
       remotePlay.openFirewall = true;
     };
     ghidra = {
       enable = true;
       package = pkgs.ghidra;
     };
-    wireshark.enable = true;
+    wireshark = {
+      enable = true;
+      package = pkgs.wireshark;
+    };
     command-not-found.enable = false;
     nix-index = {
       enable = true;
