@@ -264,7 +264,11 @@
           d = "-c diff.external='difft --display inline' diff";
           s = "-c diff.external='difft --display inline' show --ext-diff";
         };
-        core.compression = 9;
+        core = {
+          compression = 9;
+          # this does mean that hooks in `.git/hooks` will not work
+          hookPath = "${config.home.homeDirectory}/.config/git/hooks";
+        };
         init.defaultBranch = "main";
         status.showUntrackedFiles = "all";
         merge.conflictStyle = "zdiff3";

@@ -243,6 +243,10 @@
           ".config/vesktop/themes/theme.css" = {
             source = ../../Vencord/themes/theme.css;
           };
+          ".config/git/hooks" = {
+            source = ../../git/hooks;
+            recursive = true;
+          };
         };
         persistence."/persistent" = {
           directories = [
