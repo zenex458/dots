@@ -30,7 +30,6 @@
     binwalk
     # burpsuite
     cliphist
-    # cmake-format
     cryptsetup
     codespell
     dig

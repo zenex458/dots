@@ -164,7 +164,6 @@
    (prog-mode-hook . (lambda () (local-set-key (kbd "C-c C-c") 'recompile)))
    (prog-mode . (lambda ()(setq show-trailing-whitespace t)))
    (subword-mode . (lambda ()(diminish 'subword-mode)))
-   (prog-mode . flyspell-prog-mode)
    (text-mode . flyspell-mode)
    (org-mode . (lambda () (setq flyspell-mode nil)))
    (prog-mode . electric-pair-mode))
@@ -176,7 +175,7 @@
          ("C-x v d" . multi-vterm-dedicated-toggle)
          ("C-c u" . upmu-add-entry)
          ;;   (global-set-key (kbd "<C-S-D>") 'backward-delete-char) ;;https://www.emacswiki.org/emacs/ShiftedKeys and https://www.emacswiki.org/emacs/TheMysteriousCaseOfShiftedFunctionKeys to fix
-         ("C-:" . comment-or-uncomment-region)
+         ("C-;" . comment-or-uncomment-region)
          ([remap dabbrev-expand] . hippie-expand)
          ("C-M-x" . embark-export)
          ("M-j" . avy-n-map)
