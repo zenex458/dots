@@ -158,7 +158,7 @@
     yt-dlp
     libreoffice
     # espeak
-    polkit_gnome
+    # polkit_gnome
     # easyeffects
     metasploit
     (rizin.withPlugins (

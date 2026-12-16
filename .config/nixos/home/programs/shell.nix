@@ -309,6 +309,7 @@
         locate = "locate -i -d /var/cache/locate/locatedb";
         dc = "docker compose";
         rbackup = "restic -r sftp:restic-backup-host:/zpool/data/Inc_Backup backup ~/Documents ~/.ssh ~/.gnupg ~/Dev ~/Downloads --exclude 'Downloads/yyt/' --exclude 'Downloads/iso'";
+        sudo = "sudo --run0-extra-arg=--background=0";
       };
     };
   };

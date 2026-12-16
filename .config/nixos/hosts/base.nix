@@ -152,14 +152,23 @@
     gvfs.enable = false;
   };
 
+  programs.bash.shellAliases = {
+    sudo = "sudo --run0-extra-arg=--background=0";
+  };
+
   security = {
     pam.services.su.forwardXAuth = lib.mkForce false;
     rtkit.enable = true;
-    sudo-rs = {
+    run0 = {
       enable = true;
-      execWheelOnly = true;
-      extraConfig = "Defaults !pwfeedback";
+      sudo-shim.enable = true;
     };
+    sudo.enable = false;
+    # sudo-rs = {
+    #   enable = true;
+    #   execWheelOnly = true;
+    #   extraConfig = "Defaults !pwfeedback";
+    # };
   };
 
   networking = {
