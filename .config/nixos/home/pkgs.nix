@@ -21,6 +21,7 @@
     # anki
     # bfs
     age
+    ansible
     amdgpu_top
     aria2
     bc
