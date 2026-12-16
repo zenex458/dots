@@ -360,7 +360,7 @@
         "app.shield.optoutstudies.enabled" = false;
         "beacon.enabled" = false;
         "breakpad.reportURL" = "";
-        "brower.cache.disk.enable" = false;
+        "browser.cache.disk.enable" = false;
         "browser.cache.memory.capacity" = -1;
         "browser.cache.memory.enable" = true;
         "browser.casting.enabled" = false;
@@ -380,7 +380,7 @@
         "browser.ml.chat.sidebar" = false;
         "browser.ml.enable" = false;
         "browser.ml.linkPreview.enabled" = false;
-        "browser.ml.linkPreview.optin" = false;
+        "browser.ml.linkPreview.option" = false;
         "browser.ml.modelHubRootUrl" = "";
         "browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons" = false;
         "browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features" = false;
@@ -503,7 +503,6 @@
         "toolkit.telemetry.hybridContent.enabled" = false;
         "toolkit.telemetry.reportingpolicy.firstRun" = false;
         "datareporting.sessions.current.clean" = true;
-        "browser.nova.enabled" = false;
       };
     };
     profiles."work" = {
@@ -667,7 +666,7 @@
         "browser.ml.chat.menu" = false;
         "browser.ml.chat.page" = false;
         "browser.ml.linkPreview.enabled" = false;
-        "browser.ml.linkPreview.optin" = false;
+        "browser.ml.linkPreview.option" = false;
         "browser.ml.modelHubRootUrl" = "";
         "browser.tabs.hoverPreview.enabled" = false;
         "browser.tabs.inTitlebar" = 0;
@@ -686,14 +685,13 @@
         "sidebar.revamp.round-content-area" = false;
         "sidebar.verticalTabs" = true;
         "sidebar.visibility" = "always-show";
-        "brower.cache.disk.enable" = false;
+        "browser.cache.disk.enable" = false;
         "browser.urlbar.quicksuggest.enabled" = false;
         "browser.urlbar.suggest.quickactions" = false;
         "devtools.onboarding.telemetry.logged" = false;
         "toolkit.telemetry.hybridContent.enabled" = false;
         "toolkit.telemetry.reportingpolicy.firstRun" = false;
         "datareporting.sessions.current.clean" = true;
-        "browser.nova.enabled" = false;
       };
     };
   };
