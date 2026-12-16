@@ -12,7 +12,7 @@
   (define-key text-mode-map (kbd "<f5>") 'recompile)
   (add-to-list 'auth-sources (format "%s%s" user-emacs-directory ".authinfo.gpg"))
   (add-hook 'text-mode-hook 'auto-fill-mode)
-  (add-hook 'text-mode-hook 'visual-fill-column-mode)
+  ;; (add-hook 'text-mode-hook 'visual-fill-column-mode)
   (defun close-or-kill-emacs ()
     "Close the current frame if there are multiple visible frames otherwise kill Emacs."
     (interactive)
@@ -84,13 +84,15 @@
   (eww-search-prefix "https://html.duckduckgo.com/?q="); Use another engine for searching
   ;; (setq debug-on-error t)
   ;; (setq ffap-machine-p-known 'reject)
+  (setq isearch-allow-motion t)
   (TeX-auto-save t)
   (TeX-parse-self t)
   (TeX-view-program-selection '((output-pdf "PDF Tools")))
   (ring-bell-function 'ignore)
   (visible-bell nil)
   (vterm-max-scrollback 10000)
-  (defvar ispell-dictionary "british")
+  (setq ispell-dictionary "en_GB")
+  (setq ispell-extra-args '("--sug-mode=ultra"))
   (auto-save-default t)
   (sort-fold-case t)
   (comment-multi-line t)
@@ -164,8 +166,8 @@
    (prog-mode-hook . (lambda () (local-set-key (kbd "C-c C-c") 'recompile)))
    (prog-mode . (lambda ()(setq show-trailing-whitespace t)))
    (subword-mode . (lambda ()(diminish 'subword-mode)))
-   (text-mode . flyspell-mode)
-   (org-mode . (lambda () (setq flyspell-mode nil)))
+   ;; (text-mode . flyspell-mode)
+   ;; (org-mode . (lambda () (setq flyspell-mode nil)))
    (prog-mode . electric-pair-mode))
   :bind (("C-x C-c" . close-or-kill-emacs)
          ("C-x v" . vterm-n-map)
@@ -499,13 +501,20 @@
          (rust-ts-mode . eglot-ensure))
   :custom
   (eglot-autoshutdown t)
+  ;; stop eglot from blocking ui
+  (eglot-sync-connect nil)
+  ;; don't write lsp log
+  (eglot-events-buffer-config '(:size 0 :format short))
+  (eglot-code-action-indications nil)
   :config
   (add-to-list 'eglot-server-programs
                `(nix-ts-mode  . ("nixd")))
   (add-to-list 'eglot-server-programs
                `(LaTeX-mode  . ("texlab")))
   (add-to-list 'eglot-server-programs
-               `(typst-ts-mode  . ("tinymist"))))
+               `(typst-ts-mode  . ("tinymist")))
+  (add-to-list 'eglot-ignored-server-capabilities :documentOnTypeFormattingProvider)
+  (add-to-list 'eglot-ignored-server-capabilities :semanticTokensProvider))
 
 (use-package flymake
   :hook ((emacs-lisp-mode . flymake-mode)
@@ -636,6 +645,14 @@
   :config
   (add-to-list 'golden-ratio-extra-commands 'ace-window)
   (setq golden-ratio-max-width 120))
+
+(use-package windmove
+  :ensure nil
+  :bind*
+  (("M-B" . windmove-left)
+   ("M-F" . windmove-right)
+   ("M-P" . windmove-up)
+   ("M-N" . windmove-down)))
 
 (setq mode-line-position (list " (%l:%C %P %I) "))
 ;;https://www.emacs.dyerdwelling.family/emacs/20230902114449-emacs--my-evolving-modeline/

@@ -34,11 +34,9 @@
 (copy-face 'default 'fixed-pitch)
 (global-visual-line-mode t)
 (advice-add #'x-apply-session-resources :override #'ignore)
-(setq file-name-handler-alist nil)
 (unless (daemonp)
   (advice-add #'display-startup-echo-area-message :override #'ignore))
 (setq frame-inhibit-implied-resize t)
-
 (if (or (not(string= system-name '"nidus")) (not(string= system-name '"tetanus"))) ; quick fix for now, todo: interate over a list
     (progn
       (setq use-package-always-ensure t
