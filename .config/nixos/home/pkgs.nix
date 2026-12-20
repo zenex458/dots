@@ -80,7 +80,7 @@
     nixfmt
     nmap
     bash-language-server
-    # prettier
+    prettier
     openvpn
     p7zip
     pandoc
@@ -121,6 +121,7 @@
     # typst
     # typst-live
     # typstyle
+    zip
     unzip
     usbutils
     virt-viewer

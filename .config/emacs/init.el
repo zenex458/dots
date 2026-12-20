@@ -345,10 +345,10 @@
         '("cmake-format"))
   (add-to-list 'apheleia-mode-alist '(cmake-mode . cmake))
 
-  (setf (alist-get 'pyfmt apheleia-formatters)
-        '("autopep8" input))
   (setf (alist-get 'isort apheleia-formatters)
         '("isort" "--stdout" "-"))
+  (setf (alist-get 'pyfmt apheleia-formatters)
+        '("autopep8" input))
   (setf (alist-get 'python-ts-mode apheleia-mode-alist)
         '(isort pyfmt))
   (setf (alist-get 'python-mode apheleia-mode-alist)
@@ -380,8 +380,8 @@
   (add-to-list 'apheleia-mode-alist '(nxml-mode . xmlformat))
   (setf (alist-get 'prettier apheleia-formatters)
         '("yamlfmt" "--"))
-  (add-to-list 'apheleia-mode-alist '(css-mode . prettier))
-  (add-to-list 'apheleia-mode-alist '(yaml-ts-mode . prettier))
+  (add-to-list 'apheleia-mode-alist '(css-ts-mode . tidy))
+  (add-to-list 'apheleia-mode-alist '(yaml-ts-mode . tidy))
   (setf (alist-get 'ormolu apheleia-formatters)
         '("ormolu" "--no-cabal" "--stdin-input-file" "--"))
   (add-to-list 'apheleia-mode-alist '(haskell-mode . ormolu)))
@@ -531,7 +531,8 @@
   (diminish 'yas-minor-mode))
 
 (use-package async
-  :hook (after-init . dired-async-mode))
+  :custom
+  (dired-async-mode t))
 
 (use-package org-bullets
   :hook (org-mode . org-bullets-mode)
@@ -543,7 +544,8 @@
 ;; still doesn't work for both, only ".yaml" currently
 (use-package yaml-ts-mode
   :magic (("%yml" . yaml-ts-mode)
-          ("%yaml" . yaml-ts-mode)))
+          ("%yaml" . yaml-ts-mode))
+  :hook (yaml-ts-mode . apheleia-mode))
 
 (use-package markdown-mode
   :magic ("%md" . markdown-mode)
@@ -610,12 +612,11 @@
   (require 'vlf-setup))
 
 (use-package dired-subtree
-  :bind
-  (:map dired-mode-map
-        ("TAB" . dired-subtree-toggle)
-        ([tab] . dired-subtree-toggle)
-        ("S-TAB" . dired-subtree-cycle)
-        ([backtab] . dired-subtree-cycle))
+  :bind (:map dired-mode-map
+              ("TAB" . dired-subtree-toggle)
+              ([tab] . dired-subtree-toggle)
+              ("S-TAB" . dired-subtree-cycle)
+              ([backtab] . dired-subtree-cycle))
   :custom
   (dired-subtree-use-backgrounds nil))
 
@@ -624,8 +625,8 @@
   ("M-s e" . sudo-edit)
   ("M-s f" . sudo-edit-find-file))
 
-(use-package magit
-  :defer t)
+(use-package magit)
+
 (use-package forge
   :defer t
   :after magit)
