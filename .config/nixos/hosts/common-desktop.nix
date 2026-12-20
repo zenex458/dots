@@ -214,7 +214,7 @@
       enableFishIntegration = true;
       enableZshIntegration = true;
     };
-    obs-studio.enable = false;
+    obs-studio.enable = true;
     virt-manager.enable = true;
     niri = {
       enable = true;
