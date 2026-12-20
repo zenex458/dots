@@ -65,6 +65,7 @@
       enable = true;
       enableBashIntegration = false;
       enableFishIntegration = true;
+      enableZshIntegration = true;
       silent = true;
       config = {
         whitelist = {
@@ -94,7 +95,7 @@
       enableZshIntegration = true;
     };
     zsh = {
-      enable = false;
+      enable = true;
       dotDir = "${config.xdg.configHome}/zsh";
       shellAliases = config.programs.bash.shellAliases;
       sessionVariables = config.home.sessionVariables;
@@ -199,7 +200,7 @@
         set fish_color_error $fish_color_normal --underline
       '';
       shellAliases = {
-        # grc breaks `ls` when its a abbreviation an alias fixes this, well, it means we give it the flags twice
+        # grc breaks `ls` when its an abbreviation. an alias fixes this, well, it means we give it the flags twice
         ls = "ls -A -h --classify=auto --group-directories-first --color=auto";
       };
       shellAbbrs = config.programs.bash.shellAliases // {

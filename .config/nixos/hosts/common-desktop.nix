@@ -241,7 +241,7 @@
     };
     dconf.enable = true;
     fish.enable = true;
-    zsh.enable = false;
+    zsh.enable = true;
     bash.promptInit = ''
       if [ "$LOGNAME" = root ] || [ "$(id -u)" -eq 0 ]; then
       	PS1="\[\e[01;31m\]\[\u@\h:\w\n# \]\\[\e[00m\]"

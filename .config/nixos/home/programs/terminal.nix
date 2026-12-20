@@ -154,10 +154,8 @@
       };
     };
     tmux = {
-      # add new-window -c "#{pane_current_path}"
-      # add splitp -c "#{pane_current_path}"
       enable = true;
-      shell = "${pkgs.fish}/bin/fish";
+      shell = "${pkgs.zsh}/bin/zsh";
       aggressiveResize = true;
       prefix = "C-q";
       baseIndex = 0;
@@ -167,6 +165,14 @@
       mouse = true;
       terminal = "xterm-256color";
       extraConfig = ''
+        set-option -g status off
+        # only show status bar when there are two or more sessions in a window
+        set-hook -g session-window-changed \
+        "%if '#{>=:#{session_windows},2}'
+        set status
+        %else
+        set status
+        %endif"
         set -g set-titles on
         set -s set-clipboard external
         set -g status-style "nounderscore,fg=#bdae93,bg=#060606"
@@ -177,10 +183,12 @@
         set -g visual-activity on
         set -g status-right ""
         set -g status-left "#{session_group}"
-        set -g window-status-current-format "#[nounderscore]#{?window_zoomed_flag,#W#(echo \"(Z)\"),#W}" #if zoomed then show (z), if not, then show the name of the window
+        #if zoomed then show (z), if not, then show the name of the window
+        set -g window-status-current-format "#[nounderscore]#{?window_zoomed_flag,#W#(echo \"(Z)\"),#W}"
         set -g window-status-last-style "fg=#a08a64 bg=#060606"
-        bind-key -n M-"v" split-window -v
-        bind-key -n M-"V" split-window -h
+        bind-key c new-window -c "#{pane_current_path}"
+        bind-key -n M-v split-window -v -c "#{pane_current_path}"
+        bind-key -n M-V split-window -h -c "#{pane_current_path}"
         bind-key -n M-h select-pane -L
         bind-key -n M-j select-pane -D
         bind-key -n M-k select-pane -U
