@@ -5,6 +5,7 @@
   (setq-default org-time-stamp-custom-formats '("<%A %d/%m/%Y>" . "<%A %d/%m/%Y %H:%M>"))
   (defalias 'yes-or-no-p 'y-or-n-p)
   (setq treesit-font-lock-level 4)
+  (setq treesit-enabled-modes t)
   (define-prefix-command 'vterm-n-map)
   (define-prefix-command 'avy-n-map);; add this? http://yummymelon.com/devnull/announcing-casual-avy.html
   (define-key isearch-mode-map (kbd "<backspace>") 'isearch-del-char)
@@ -12,6 +13,11 @@
   (define-key text-mode-map (kbd "<f5>") 'recompile)
   (add-to-list 'auth-sources (format "%s%s" user-emacs-directory ".authinfo.gpg"))
   (add-hook 'text-mode-hook 'auto-fill-mode)
+  (setq eshell-error-if-no-glob t
+        eshell-hist-ignoredups t
+        eshell-save-history-on-exit t
+        eshell-prefer-lisp-functions nil
+        eshell-destroy-buffer-when-process-dies t)
   ;; (add-hook 'text-mode-hook 'visual-fill-column-mode)
   (defun close-or-kill-emacs ()
     "Close the current frame if there are multiple visible frames otherwise kill Emacs."
@@ -181,6 +187,7 @@
          ([remap dabbrev-expand] . hippie-expand)
          ("C-M-x" . embark-export)
          ("M-j" . avy-n-map)
+         ("M-j j" . avy-goto-char-timer)
          ("M-j l" . avy-copy-line)
          ("M-j k" . avy-kill-whole-line)
          ("M-j m" . avy-move-line)
@@ -403,8 +410,9 @@
 (use-package elfeed
   :defer t
   :custom
-  (setq elfeed-search-title-max-width '130)
-  (elfeed-search-filter "@3-days-ago +unread")
+  ;; (setq elfeed-search-title-max-width '130)
+  (elfeed-search-filter "@2-days-ago +unread")
+  (elfeed-curl-max-connections 8)
   (elfeed-db-directory (expand-file-name (format "%s%s" user-emacs-directory "elfeed/"))))
 
 (use-package elfeed-org

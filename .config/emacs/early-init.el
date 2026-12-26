@@ -16,6 +16,10 @@
 (setq-default bidi-paragraph-direction 'left-to-right)
 (setq bidi-inhibit-bpa t)
 (setq initial-major-mode 'fundamental-mode)
+(setq inhibit-compacting-font-caches t)
+(setq vc-handled-backends '(Git))
+(setq frame-resize-pixelwise t)
+(setq frame-inhibit-implied-resize t)
 (advice-add #'display-startup-screen :override #'ignore)
 (scroll-bar-mode -1)
 (tool-bar-mode -1)
@@ -24,6 +28,7 @@
 (global-font-lock-mode t)
 (global-auto-revert-mode t)
 (size-indication-mode 1)
+(setq redisplay-skip-fontification-on-input t)
 (fringe-mode 0)
 ;;(global-hl-line-mode 1)
 ;;(setq display-line-numbers-type 'relative)
@@ -36,7 +41,7 @@
 (advice-add #'x-apply-session-resources :override #'ignore)
 (unless (daemonp)
   (advice-add #'display-startup-echo-area-message :override #'ignore))
-(setq frame-inhibit-implied-resize t)
+
 (if (or (not(string= system-name '"nidus")) (not(string= system-name '"tetanus"))) ; quick fix for now, todo: interate over a list
     (progn
       (setq use-package-always-ensure t
