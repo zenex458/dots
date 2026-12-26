@@ -7,30 +7,28 @@
 }:
 {
   imports = [
-    inputs.home-manager.nixosModules.home-manager
     inputs.disko.nixosModules.disko
-    inputs.lanzaboote.nixosModules.lanzaboote
+    ../modules/lanzaboote.nix
     #    ./hardened.nix
   ];
-  # zramSwap.enable = true;
+
   boot = {
+    # set to false when installing, then re-enable after setup on first boot
+    lanzabootesetup.enable = true;
     bcache.enable = false;
     zswap.enable = true;
-    #loader.systemd-boot.enable = true;
-    loader.systemd-boot.enable = lib.mkForce false;
-    loader.timeout = 1;
-    lanzaboote = {
-      enable = true;
-      pkiBundle = "/etc/secureboot";
+    loader = {
+      timeout = 1;
+      efi.canTouchEfiVariables = true;
     };
-    loader.efi.canTouchEfiVariables = true;
     tmp.cleanOnBoot = true;
     blacklistedKernelModules = [ "bluetooth" ];
   };
 
-  systemd.suppressedSystemUnits = [ "systemd-importd.service" ];
-  system.tools.nixos-install.enable = false;
-  system.tools.nixos-enter.enable = false;
+  systemd.suppressedSystemUnits = [
+    "systemd-importd.service"
+    "systemd-importd.socket"
+  ];
 
   hardware.bluetooth.enable = false;
 
@@ -118,7 +116,7 @@
       enable = true;
       settings = {
         PasswordAuthentication = false;
-        KbdInteractiveAuthentication = true;
+        KbdInteractiveAuthentication = false;
         PermitRootLogin = "no";
       };
       allowSFTP = false;
@@ -193,6 +191,12 @@
     };
     firewall.enable = true;
   };
+
+  documentation = {
+    dev.enable = true;
+    man.cache.enable = true;
+  };
+
   nixpkgs = {
     config = {
       allowUnfree = true;
@@ -221,5 +225,11 @@
     };
   };
 
-  system.stateVersion = "23.05"; # Did you read the comment?
+  system = {
+    tools = {
+      nixos-install.enable = false;
+      nixos-enter.enable = false;
+    };
+    stateVersion = "23.05"; # Did you read the comment?
+  };
 }

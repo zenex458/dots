@@ -5,7 +5,6 @@
   ...
 }:
 {
-  manual.manpages.enable = true;
   programs = {
     kitty = {
       enable = true;
@@ -103,10 +102,6 @@
     bat = {
       enable = true;
       config.theme = "ansi";
-    };
-    man = {
-      enable = true;
-      generateCaches = true;
     };
     nh = {
       enable = true;
