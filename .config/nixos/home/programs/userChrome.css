@@ -1,0 +1,122 @@
+#TabsToolbar {
+  visibility: collapse !important;
+}
+#titlebar {
+  visibility: collapse;
+}
+
+/* #navigator-toolbox:hover #TabsToolbar { */
+/*   visibility: visible; */
+/* } */
+
+/* https://gist.github.com/chris-vecchio/d6a47fc733559752cc3a09937381d7ae */
+/* Firefox userChrome.css */
+
+/*** PROTON TABS TWEAKS ***/
+/* SOURCE: modified version of https://www.userchrome.org/firefox-89-styling-proton-ui.html#tabstyler */
+/* Make tab shape square */
+#tabbrowser-tabs {
+  --user-tab-rounding: 0px;
+}
+
+.tab-background {
+  border-radius: var(--user-tab-rounding) var(--user-tab-rounding) 0px 0px !important;
+  margin-block: 1px 0 !important;
+}
+
+/* https://gist.github.com/chris-vecchio/d6a47fc733559752cc3a09937381d7ae */
+/* Firefox userChrome.css */
+
+/* Borders on tab scroll right and left buttons */
+#scrollbutton-up,
+#scrollbutton-down {
+  /* 6/10/2021 */
+  border-top-width: 1px !important;
+  border-bottom-width: 0 !important;
+}
+
+/* Inactive tabs: Separator line style */
+/* For light backgrounds */
+.tabbrowser-tab:not([selected="true"]):not([multiselected="true"]):not(
+    [beforeselected-visible="true"]
+  )
+  .tab-background {
+  border-right: 1px solid
+    var(--lwt-background-tab-separator-color, rgba(0, 0, 0, 0.2)) !important;
+}
+
+/* For dark backgrounds */
+[brighttext="true"]
+  .tabbrowser-tab:not([selected="true"]):not([multiselected="true"]):not(
+    [beforeselected-visible="true"]
+  )
+  .tab-background {
+  border-right: 1px solid
+    var(
+      --lwt-background-tab-separator-color,
+      var(--lwt-selected-tab-background-color, rgba(255, 255, 255, 0.2))
+    ) !important;
+}
+
+.tabbrowser-tab:not([selected="true"]):not([multiselected="true"])
+  .tab-background {
+  border-radius: 0 !important;
+}
+
+/* Remove padding between tabs */
+.tabbrowser-tab {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Set tab fill color and text color */
+#TabsToolbar {
+  background-color: #202340;
+  color: #f9f9fa;
+}
+/*** END PROTON TABS TWEAKS ***/
+
+/*** TIGHTEN UP DROP-DOWN/CONTEXT/POPUP MENU SPACING ***/
+/* SOURCE: https://www.userchrome.org/firefox-89-styling-proton-ui.html#menuspacing */
+menupopup > menuitem,
+menupopup > menu {
+  padding-block: 4px !important;
+}
+
+/* Tighten up hamburger menu spacing and square the edges */
+:root {
+  --arrowpanel-menuitem-padding: 2px !important;
+
+  --arrowpanel-border-radius: 0px !important;
+  --arrowpanel-menuitem-border-radius: 0px !important;
+}
+/*** END TIGHTEN UP DROP-DOWN/CONTEXT/POPUP MENU SPACING ***/
+:root {
+  --toolbarbutton-border-radius: 0px !important;
+  --arrowpanel-border-radius: 0px !important;
+  --panel-border-radius: 0px !important;
+  --tab-border-radius: 0px !important;
+  --button-border-radius: 0px !important;
+  --toolbarbutton-border-radius: 0px !important;
+  --card-border-radius: 0px !important;
+  --card-border-radius-compact: 0px !important;
+  --card-cover-image-border-radius: 0px !important;
+  --input-text-border-radius: 0px !important;
+  --menuitem-border-radius: 0px !important;
+  --popup-border-radius: 0px !important;
+  --panel-menuitem-border-radius: 0px !important;
+  --border-radius-circle: 0px !important;
+  --urlbar-border-radius: 0px !important;
+  --urlbar-inner-border-radius: 0px !important;
+}
+* menupopup,
+:is(menupopup, panel)[type="arrow"] {
+  --arrowpanel-border-radius: 0px !important;
+  --panel-border-radius: 0px !important;
+  border-radius: 0px !important;
+}
+
+--border-radius-xsmall: 0px !important;
+--border-radius-small: 0px !important;
+--border-radius-medium: 0px !important;
+--border-radius-xlarge: 0px !important;
