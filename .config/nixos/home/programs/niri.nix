@@ -45,8 +45,10 @@
         { command = [ "batt.sh" ]; }
         {
           command = [
-            "foot"
-            "--server"
+            "systemctl"
+            "--user"
+            "stop"
+            "mpd.service"
           ];
         }
         {
