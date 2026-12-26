@@ -21,6 +21,8 @@
     # anki
     # bfs
     age
+    aspell
+    aspellDicts.en
     ansible
     amdgpu_top
     aria2
@@ -55,7 +57,6 @@
     # hashcat
     html-tidy
     htop
-    # hujsonfmt
     hunspell
     hunspellDicts.en-gb-large
     imagemagick
@@ -111,7 +112,6 @@
     syncthing
     tailspin
     tarsnap
-    # tenacity
     texlab
     texliveFull
     # tinymist
@@ -133,7 +133,6 @@
     wl-clip-persist
     wl-clipboard
     wl-color-picker
-    # pre-commit
     wlr-randr
     wl-mirror
     wlsunset
@@ -154,12 +153,9 @@
     difftastic
     signal-desktop
     gnumake
-    # rustdesk-flutter
     # kmscon
     yt-dlp
     libreoffice
-    # espeak
-    # polkit_gnome
     # easyeffects
     metasploit
     (rizin.withPlugins (
@@ -172,7 +168,6 @@
     (discord.override { withVencord = true; })
     vesktop
     virtiofsd
-    # swift
     cutter
     # (cutter.withPlugins (
     #   p: with p; [
@@ -187,6 +182,5 @@
         seclists
       ];
     })
-    (aspellWithDicts (dicts: with dicts; [ en ])) # TODO: make cleaner
   ];
 }

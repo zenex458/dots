@@ -101,7 +101,7 @@
         home-manager.enable = true;
         qutebrowser = {
           enable = true;
-          package = pkgs.qutebrowser.override {
+          package = pkgs.unstable.qutebrowser.override {
             enableWideVine = true;
             withPdfReader = false;
             enableVulkan = true;
