@@ -1,11 +1,10 @@
 { lib, pkgs, ... }: {
   programs.emacs = {
     enable = true;
-    package = pkgs.emacs-pgtk; # use just `emacs' if you want it the daemon to survive after the gui terminates this will use the `lucid toolkit`
-    #package = pkgs.emacs;
+    # use just `emacs' if you want it the daemon to survive after the gui terminates this will use the `lucid toolkit`
+    package = pkgs.emacs-pgtk;
     extraPackages =
-      # epkgs: with pkgs.unstable.emacs.pkgs; [ #TODO: change back to unstable
-      epkgs: with pkgs.emacs.pkgs; [
+      epkgs: with pkgs.unstable.emacs.pkgs; [
         ace-window
         apheleia
         async
@@ -32,6 +31,7 @@
         flymake
         forge
         gcmh
+        # emureader
         golden-ratio
         haskell-mode
         hungry-delete
@@ -90,7 +90,7 @@
           :magic ("%PDF" . pdf-view-mode)
           :hook (pdf-view-mode . pdf-view-themed-minor-mode)
           :config
-            (setq pdf-info-epdfinfo-program "${pkgs.emacsPackages.pdf-tools}/share/emacs/site-lisp/elpa/pdf-tools-${lib.getVersion pkgs.emacsPackages.pdf-tools}/epdfinfo")
+            (setq pdf-info-epdfinfo-program "${pkgs.unstable.emacsPackages.pdf-tools}/share/emacs/site-lisp/elpa/pdf-tools-${lib.getVersion pkgs.unstable.emacsPackages.pdf-tools}/epdfinfo")
            (pdf-tools-install))
     '';
   };
